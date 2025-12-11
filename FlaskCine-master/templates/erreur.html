@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block titre %}Erreur – Cinéma du Castor{% endblock %}
+
+{% block contenu %}
+<div class="container text-center mt-5">
+    <h1 style="color: red;">Oups...</h1>
+    <h3 style="color: red;">Nous sommes désolés, il y a eu une erreur...</h3>
+    <p>{{ Erreur }}</p>
+</div>
+{% endblock %}

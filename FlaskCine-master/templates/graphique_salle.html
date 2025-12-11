@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block titre %}Graphiques – Salle {{ num_salle }}{% endblock %}
+
+{% block head_js_css %}
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block contenu %}
+<h2>Graphiques – Salle {{ num_salle }}{% if nom_salle %}{% endif %}</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Température</h3>
+        <div style="height:300px;">
+            <canvas id="graphTemp"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h3>CO₂</h3>
+        <div style="height:300px;">
+            <canvas id="graphCO2"></canvas>
+        </div>
+    </div>
+</div>
+
+<hr class="my-4">
+
+<h3>Dernières mesures (tableau)</h3>
+<table class="table table-bordered table-sm">
+  <thead class="table-light">
+    <tr>
+      <th>Date / heure</th>
+      <th>Température (°C)</th>
+      <th>CO₂ (ppm)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in mesures %}
+      <tr>
+        <td>{{ m.date }}</td>
+        <td>{{ m.temperature }}</td>
+        <td>{{ m.co2 }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+{% block footer_js_css %}
+<script>
+
+    const mesures = {{ mesures | tojson }};
+
+    const labels   = mesures.map(m => m.date);
+    const dataTemp = mesures.map(m => m.temperature);
+    const dataCO2  = mesures.map(m => m.co2);
+
+    const ctxTemp = document.getElementById('graphTemp').getContext('2d');
+    new Chart(ctxTemp, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Température (°C)',
+                data: dataTemp,
+                borderWidth: 2,
+                fill: false,
+                tension: 0.2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { title: { display: true, text: '°C' } },
+                x: { title: { display: true, text: 'Date / heure' } }
+            }
+        }
+    });
+
+    // ---- Graphique CO₂ ----
+    const ctxCO2 = document.getElementById('graphCO2').getContext('2d');
+    new Chart(ctxCO2, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'CO₂ (ppm)',
+                data: dataCO2,
+                borderWidth: 2,
+                fill: false,
+                tension: 0.2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { title: { display: true, text: 'ppm' } },
+                x: { title: { display: true, text: 'Date / heure' } }
+            }
+        }
+    });
+</script>
+{% endblock %}

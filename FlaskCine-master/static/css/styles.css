@@ -1,0 +1,49 @@
+#main{
+  padding: 15px;
+}
+.bordure{
+  border-style: solid;
+  border-color: darkorchid;
+  border-width: 2px;
+}
+.madimi-one-regular {
+  font-family: "Madimi One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.sombre{
+  background-color: black;
+  width: 100%;
+}
+.titreHeader{
+  color: #56477e;
+  font-size: larger;
+  padding-top: 2%;
+}
+.navbar{
+  background-color: #211E26;
+  color: #F2E6D8;
+  width: 100%;
+}
+a.navbar-brand{
+  color:#F2E6D8;
+}
+a.nav-link{
+  color: #F2E6D8;
+}
+a.nav-link:active, a.nav-ling:focus{
+  color: #F2CB05;
+}
+.pied{
+  background-color: white;
+  width: 100%;
+  padding: 10px;
+  border-top-style: groove;
+  border-top-color: #2e6da4;
+}
+
+h1, h2, h3{
+  font-family: "Madimi One", sans-serif;
+  color:#BF6B04;
+}
+

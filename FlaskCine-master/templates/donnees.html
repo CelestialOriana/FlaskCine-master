@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Données – Salle {{ num_salle }}{% endblock %}
+{% block contenu %}
+<h2>Monitoring – Salle {{ num_salle }}</h2>
+<table class="table table-bordered" style="max-width:700px;">
+  <thead class="table-light">
+    <tr><th>Date</th><th>Température</th><th>Humidité</th><th>CO₂</th></tr>
+  </thead>
+  <tbody>
+    {% for d,t,h,c in tableau %}
+      <tr><td><strong>{{ d }}</strong></td><td>{{ t }}</td><td>{{ h }}</td><td>{{ c }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

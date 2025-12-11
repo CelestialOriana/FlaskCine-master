@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titre %}Monitoring{% endblock %}
+
+{% block contenu %}
+
+<h2 class="mb-4">Monitoring – Salle 1</h2>
+
+<div class="row text-center">
+
+    <div class="col-md-4 mb-4">
+        <img src="{{ url_for('static', filename='images/icone-temperature.jpg') }}"
+             alt="Température"
+             style="width:80px; height:auto;">
+        <h4 class="mt-2">Température</h4>
+        <p class="fs-4">{{ temperature }} °C</p>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <img src="{{ url_for('static', filename='images/humidite.jpg') }}"
+             alt="Humidité"
+             style="width:80px; height:auto;">
+        <h4 class="mt-2">Humidité</h4>
+        <p class="fs-4">{{ humidite }} %</p>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <img src="{{ url_for('static', filename='images/co2.jpg') }}"
+             alt="CO₂"
+             style="width:80px; height:auto;">
+        <h4 class="mt-2">CO₂</h4>
+        <p class="fs-4">{{ co2 }} ppm</p>
+    </div>
+
+</div>
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('graphique_salle', num_salle=1) }}" class="btn btn-primary">
+        Voir les graphiques
+    </a>
+</div>
+
+{% endblock %}

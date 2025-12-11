@@ -1,0 +1,10 @@
+[
+{% for s in seances %}
+    {
+        "horaire": "{{ s.horaire }}",
+        "titre": "{{ s.titre }}",
+        "version": "{{ s.version }}",
+        "interdiction": "{{ s.interdiction }}"
+    }{% if not loop.last %},{% endif %}
+{% endfor %}
+]

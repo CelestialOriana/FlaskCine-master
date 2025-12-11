@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{% block titre %}Cinéma du Castor{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { margin:0; padding:0; }
+        header img { display:block; width:100%; height:auto; }
+    </style>
+
+    {% block head_js_css %}
+    {% endblock %}
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<header>
+    <img src="{{ url_for('static', filename='images/banner.png') }}" alt="banniere">
+</header>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+
+    <a class="navbar-brand" href="{{ url_for('index') }}">Cinéma du Castor</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('salles') }}">Salles</a></li>
+
+        {% if salles_menu %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Toutes les salles
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            {% for s in salles_menu %}
+            <li><a class="dropdown-item" href="{{ url_for('graphique_salle', num_salle=s.numero) }}">Salle {{ s.numero }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% endif %}
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<main class="container my-4 flex-grow-1">
+    {% block contenu %}
+    {% endblock %}
+</main>
+
+<footer class="text-center py-3 bg-light mt-4">
+    BTS CIEL Simone de Beauvoir – 2025
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block footer_js_css %}
+{% endblock %}
+</body>
+</html>

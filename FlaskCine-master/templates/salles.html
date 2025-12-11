@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Liste des salles{% endblock %}
+
+{% block contenu %}
+<h2>Liste des salles</h2>
+
+<ul class="list-group">
+    {% for salle in salles %}
+    <a href="{{ url_for('graphique_salle', num_salle=salle.numero) }}"
+       class="list-group-item list-group-item-action">
+        {{ salle.numero }} – {{ salle.nom }}
+    </a>
+    {% endfor %}
+</ul>
+{% endblock %}
